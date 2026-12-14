@@ -117,7 +117,25 @@ label { font-size: 13px; font-weight: 600; }
 .spinner { width: 28px; height: 28px; margin: 80px auto; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Sign-up form */
+.auth-box.wide { max-width: 460px; }
+.auth select { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; background: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.phone { display: flex; gap: 8px; margin-top: 6px; }
+.phone .dial { display: flex; align-items: center; justify-content: center; min-width: 52px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 15px; }
+.phone input { margin-top: 0 !important; }
+.hint-left { display: block; margin-top: 6px; font-weight: 400; }
+fieldset.chips { border: 0; padding: 0; margin: 0; }
+.chips legend { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { cursor: pointer; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; }
+.chip input { position: absolute; opacity: 0; width: 0; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.otp { width: 220px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-align: center; font-size: 22px; letter-spacing: .5em; font-weight: 700; }
+
 @media (max-width: 720px) {
+  .two { grid-template-columns: 1fr; }
   .auth { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .auth-hero { padding: 28px 20px; gap: 8px; }
   .auth-hero h1 { font-size: 28px; }

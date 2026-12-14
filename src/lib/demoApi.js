@@ -21,7 +21,7 @@ export const demoApi = {
     if (!u || u.password !== (await hash(password))) fail('auth/invalid-credential')
     setSession({ uid: u.uid, email: u.email, name: u.name })
   },
-  async signUp(name, email, password) {
+  async signUp({ name, email, password }) {
     const users = read('demo_users', [])
     email = email.toLowerCase()
     if (users.some((x) => x.email === email)) fail('auth/email-already-in-use')
@@ -29,6 +29,8 @@ export const demoApi = {
     write('demo_users', [...users, { ...user, password: await hash(password) }])
     setSession(user)
   },
+  async sendPhoneCode() { fail('demo/no-phone') },
+  async confirmPhoneCode() { fail('demo/no-phone') },
   async resetPassword() { fail('demo/no-reset') },
   async signOut() { setSession(null) },
   async listPublished() { return read('demo_posts', []).filter((p) => p.status === 'published').sort(newest) },
