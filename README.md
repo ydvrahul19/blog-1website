@@ -25,7 +25,20 @@ and password reset are off. Demo mode is for trying the app, not for real users.
 5. Copy `.env.example` to `.env`, fill in the four values from your web app config,
    and restart `npm run dev`.
 
-## 3. Deploy
+## 3. Deploy to Vercel
+1. Push this folder to a GitHub repository, then import it at https://vercel.com/new.
+   If the app is in a subfolder of the repo, set **Root Directory** to that folder.
+2. Before the first deploy, add the four `VITE_FIREBASE_*` values from `.env.example`
+   under **Environment Variables**. Without them the live site runs in demo mode.
+   Changing them later needs a redeploy.
+3. Deploy. Then add your Vercel domain in Firebase under
+   **Authentication > Settings > Authorized domains**, or Google sign-in will fail.
+
+No GitHub? Run `npx vercel` in this folder, add the variables, then `npx vercel --prod`.
+
+Vercel hosts only the site. Publish `firestore.rules` in Firebase separately (step 2.4).
+
+### Or deploy to Firebase Hosting
     npm run build
     npx firebase-tools login
     npx firebase-tools deploy --project YOUR_PROJECT_ID
