@@ -4,7 +4,6 @@ import Navbar from './components/Navbar'
 import { Spinner } from './components/ui'
 import Login from './pages/Login'
 import VerifyEmail from './pages/VerifyEmail'
-import VerifyPhone from './pages/VerifyPhone'
 import Home from './pages/Home'
 import Editor from './pages/Editor'
 import Post from './pages/Post'
@@ -21,7 +20,6 @@ export default function App() {
   if (user === undefined) return <Spinner />
   if (!user) return <Login />
   if (user.verified === false) return <VerifyEmail />
-  if (user.needsPhone) return <VerifyPhone />
   return (
     <>
       <Navbar />

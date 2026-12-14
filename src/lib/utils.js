@@ -9,15 +9,6 @@ const messages = {
   'demo/no-google': 'Google sign-in needs Firebase. Add your keys to .env (see README).',
   'demo/no-reset': 'Password reset needs Firebase. Add your keys to .env (see README).',
   'auth/network-request-failed': 'No connection. Check your internet and try again.',
-  'auth/invalid-phone-number': 'This phone number is not valid. Check the country and number.',
-  'auth/invalid-verification-code': 'That code is incorrect. Check the SMS and try again.',
-  'auth/code-expired': 'The code expired. Request a new one.',
-  'auth/credential-already-in-use': 'This phone number is already used by another account.',
-  'auth/provider-already-linked': 'A phone number is already verified on this account.',
-  'auth/captcha-check-failed': 'Security check failed. Refresh the page and try again.',
-  'auth/operation-not-allowed': 'SMS is not enabled for this region in Firebase yet.',
-  'auth/quota-exceeded': 'SMS limit reached. Try again later.',
-  'demo/no-phone': 'Phone verification needs Firebase. Add your keys to .env (see README).',
   'permission-denied': 'You do not have permission to do that.',
 }
 export const errorText = (e) => messages[e?.code] || 'Something went wrong. Please try again.'

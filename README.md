@@ -4,9 +4,8 @@ React + Vite, Firebase (Authentication and Firestore), Tiptap editor.
 
 ## Features
 - Sign in with Google, or create an account with email and password; password reset
-- Sign-up asks for name, email, country, state, phone, password and how you heard about us
+- Sign up with just name, email and password
 - Email accounts must be verified by a link before use (Firebase only, not demo mode)
-- Users in the US, Canada and Australia must also verify their phone with a 6-digit SMS code
 - Write with headings, lists, quotes, code blocks, links, images and dividers
 - Save drafts, publish, edit, unpublish, delete
 - Home feed with search, reading time, mobile layout
@@ -23,7 +22,6 @@ and password reset are off. Demo mode is for trying the app, not for real users.
 ## 2. Connect Firebase (real logins, shared posts)
 1. Create a project at https://console.firebase.google.com and add a **Web app**.
 2. **Authentication > Sign-in method**: enable **Email/Password** and **Google**. For the SMS code,
-   also enable **Phone** (US/CA/AU numbers need billing on the Blaze plan beyond the free test numbers).
 3. **Firestore Database**: create a database (production mode).
 4. **Firestore > Rules**: paste the contents of `firestore.rules` and publish.
 5. Copy `.env.example` to `.env`, fill in the four values from your web app config,
@@ -50,10 +48,10 @@ Vercel hosts only the site. Publish `firestore.rules` in Firebase separately (st
 Build with `.env` filled in, or the live site will run in demo mode.
 
 ## Structure
-    src/lib         Firebase and demo backends, countries list, helpers
+    src/lib         Firebase and demo backends, helpers
     src/components  Navbar, PostCard, RichEditor, small UI pieces
-    src/pages       Login (sign in / sign up), VerifyEmail, VerifyPhone, Home, Editor, Post, MyPosts
-    firestore.rules Who can read and write posts and user profiles
+    src/pages       Login (sign in / sign up), VerifyEmail, Home, Editor, Post, MyPosts
+    firestore.rules Who can read and write posts
 
 ## Ideas for later
 Image upload, public reading without login, pagination, comments, tags,

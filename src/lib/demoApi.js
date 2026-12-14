@@ -29,8 +29,6 @@ export const demoApi = {
     write('demo_users', [...users, { ...user, password: await hash(password) }])
     setSession(user)
   },
-  async sendPhoneCode() { fail('demo/no-phone') },
-  async confirmPhoneCode() { fail('demo/no-phone') },
   async resetPassword() { fail('demo/no-reset') },
   async signOut() { setSession(null) },
   async listPublished() { return read('demo_posts', []).filter((p) => p.status === 'published').sort(newest) },
