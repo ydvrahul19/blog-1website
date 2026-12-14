@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /posts/{postId} {
-      function signedIn() { return request.auth != null; }
+      function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
       function isOwner() { return signedIn() && resource.data.authorId == request.auth.uid; }
       function validPost() {
         let d = request.resource.data;
@@ -16,7 +16,7 @@ service cloud.firestore {
           && d.authorName is string && d.authorName.size() <= 80;
       }
 
-      // Signed-in users read published posts; drafts are private to the author.
+      // Users with a verified email read published posts; drafts are private to the author.
       allow read: if signedIn() && (resource.data.status == 'published' || isOwner());
       allow create: if signedIn() && validPost()
                     && request.resource.data.authorId == request.auth.uid;

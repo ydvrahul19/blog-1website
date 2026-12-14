@@ -2,7 +2,7 @@ import { initializeApp } from 'firebase/app'
 import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
   signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  updateProfile, sendPasswordResetEmail, signOut,
+  updateProfile, sendPasswordResetEmail, sendEmailVerification, signOut,
 } from 'firebase/auth'
 import {
   getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc,
@@ -10,7 +10,10 @@ import {
 } from 'firebase/firestore'
 
 const toUser = (u, name) =>
-  u && { uid: u.uid, email: u.email, name: name || u.displayName || u.email.split('@')[0] }
+  u && {
+    uid: u.uid, email: u.email, verified: u.emailVerified,
+    name: name || u.displayName || u.email.split('@')[0],
+  }
 
 export function firebaseApi() {
   const app = initializeApp({
@@ -33,7 +36,13 @@ export function firebaseApi() {
   return {
     onUser(cb) {
       listeners.add(cb)
-      const stop = onAuthStateChanged(auth, (u) => cb(toUser(u)))
+      const stop = onAuthStateChanged(auth, async (u) => {
+        // A token issued before verification still says "unverified" to the database rules.
+        try {
+          if (u?.emailVerified && !(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true)
+        } catch { /* offline: the SDK refreshes the token later */ }
+        cb(toUser(u))
+      })
       return () => { listeners.delete(cb); stop() }
     },
     signInGoogle: () => signInWithPopup(auth, new GoogleAuthProvider()),
@@ -42,6 +51,16 @@ export function firebaseApi() {
       const { user } = await createUserWithEmailAndPassword(auth, email, password)
       await updateProfile(user, { displayName: name })
       listeners.forEach((cb) => cb(toUser(user, name)))
+      await sendEmailVerification(user)
+    },
+    resendVerification: () => sendEmailVerification(auth.currentUser),
+    async checkVerified() {
+      const user = auth.currentUser
+      await user.reload()
+      if (!user.emailVerified) return false
+      await user.getIdToken(true)
+      listeners.forEach((cb) => cb(toUser(user)))
+      return true
     },
     resetPassword: (email) => sendPasswordResetEmail(auth, email),
     signOut: () => signOut(auth),

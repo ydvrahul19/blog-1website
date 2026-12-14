@@ -84,7 +84,7 @@ export default function Login() {
               {isSignUp ? 'Sign in' : 'Create an account'}
             </button>
           </p>
-          {isDemo && <p className="hint">Demo mode: create any account to try it. Use a made-up password.</p>}
+          {isDemo && <p className="hint">Demo mode: emails are not verified. Use a made-up password.</p>}
         </div>
       </main>
     </div>

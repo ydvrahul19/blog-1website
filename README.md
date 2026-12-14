@@ -4,6 +4,7 @@ React + Vite, Firebase (Authentication and Firestore), Tiptap editor.
 
 ## Features
 - Sign in with Google, or create an account with email and password; password reset
+- Email accounts must be verified by a link before use (Firebase only, not demo mode)
 - Write with headings, lists, quotes, code blocks, links, images and dividers
 - Save drafts, publish, edit, unpublish, delete
 - Home feed with search, reading time, mobile layout

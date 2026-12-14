@@ -3,6 +3,7 @@ import { useAuth } from './auth'
 import Navbar from './components/Navbar'
 import { Spinner } from './components/ui'
 import Login from './pages/Login'
+import VerifyEmail from './pages/VerifyEmail'
 import Home from './pages/Home'
 import Editor from './pages/Editor'
 import Post from './pages/Post'
@@ -18,6 +19,7 @@ export default function App() {
   const user = useAuth()
   if (user === undefined) return <Spinner />
   if (!user) return <Login />
+  if (user.verified === false) return <VerifyEmail />
   return (
     <>
       <Navbar />
